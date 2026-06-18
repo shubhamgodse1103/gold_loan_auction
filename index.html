@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gold Loan Auction Management Software (GLAMS)</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">AD</div>
+      <div class="brand-name">ADS-Gold-Portal</div>
+    </div>
+    
+    <ul class="sidebar-menu">
+      <li>
+        <a class="menu-item active" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+          Executive Dashboard
+        </a>
+      </li>
+      <li>
+        <a class="menu-item" data-view="policy-config">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          Policy Config Engine
+        </a>
+      </li>
+      <li>
+        <a class="menu-item" data-view="eligibility">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          Auction Eligibility
+        </a>
+      </li>
+      <li>
+        <a class="menu-item" data-view="borrower-desk">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Borrower Resolution Desk
+        </a>
+      </li>
+      <li>
+        <a class="menu-item" data-view="custody-auctioneers">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+          Custody & Auctioneers
+        </a>
+      </li>
+      <li>
+        <a class="menu-item" data-view="notices">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          Borrower Notices
+        </a>
+      </li>
+      <li>
+        <a class="menu-item" data-view="valuation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          Valuation & Lots
+        </a>
+      </li>
+      <li>
+        <a class="menu-item" data-view="event-ads">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          Event Setup & Ads
+        </a>
+      </li>
+      <li>
+        <a class="menu-item" data-view="bidders">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
+          Bidder Registry
+        </a>
+      </li>
+      <li>
+        <a class="menu-item" data-view="bidding-room">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Active Bidding Room
+        </a>
+      </li>
+      <li>
+        <a class="menu-item" data-view="approvals">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+          Approval Desk
+        </a>
+      </li>
+      <li>
+        <a class="menu-item" data-view="settlement">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          Settlement & Surplus
+        </a>
+      </li>
+    </ul>
+    
+    <div class="sidebar-footer">
+      <div>Lender System: NBFC Main</div>
+      <div>App Version: 0.2 Extended</div>
+      <div>Session: 2026 Audit-Ready</div>
+    </div>
+  </aside>
+
+  <!-- Main Viewport Area -->
+  <main class="main-content">
+    
+    <!-- Top Global Header -->
+    <header class="top-header">
+      <div class="page-title">
+        <h1 id="header-title-text">Executive Dashboard</h1>
+        <p id="header-subtitle-text">Operational summaries and audit statuses</p>
+      </div>
+      
+      <div class="header-actions">
+        <div style="text-align: right;">
+          <div style="font-size: 0.8rem; color: var(--text-secondary);">22K Gold Rate (Spot)</div>
+          <div style="font-weight: 700; color: var(--color-gold-text);" id="top-bar-gold-rate">₹6,600 / gram</div>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-reset-simulator">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+          Reset Sim
+        </button>
+      </div>
+    </header>
+
+    <!-- METRICS GRID -->
+    <section class="metrics-grid" id="metrics-summary-bar">
+      <!-- Generated dynamically in dashboard.js -->
+    </section>
+
+    <!-- SECTION: Executive Dashboard -->
+    <section id="view-dashboard" class="view-section active">
+      
+      <!-- NEW: Pipeline Stage Tracker Grid -->
+      <div class="card-panel">
+        <div class="panel-header">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+            Auction Lifecycle Pipeline Progress
+          </h2>
+          <span class="badge badge-gold">Real-Time Flow</span>
+        </div>
+        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); text-align: center; gap: 12px;" id="pipeline-progress-tracker-grid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <div class="split-panel">
+        
+        <!-- Left Panel: Pipeline Progress & surplus aging -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h2>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+              Auction Operations Summary
+            </h2>
+          </div>
+          
+          <div class="alert-box alert-info">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <div>
+              <strong>Compliance Notice:</strong> Pre-auction notices must be validly sent and meet the required grace window parameters in the Policy Configuration before lots can progress to auction setup.
+            </div>
+          </div>
+          
+          <div>
+            <h3 style="font-size: 0.9rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 12px;">Surplus Refund Ageing Analysis</h3>
+            <div class="chart-bar-container" id="surplus-ageing-chart">
+              <!-- Rendered dynamically via CSS chart builder -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel: Immutable Audit Feed -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h2>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              Immutable System Audit Feed
+            </h2>
+            <span class="badge badge-gold" id="audit-logs-count">0 Events</span>
+          </div>
+          
+          <div class="audit-timeline" id="system-audit-timeline">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+        
+      </div>
+
+      <!-- NEW: Regulatory Annual Disclosure Panel -->
+      <div class="card-panel">
+        <div class="panel-header">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Annual Regulatory Disclosure Report (FY 2025-26)
+          </h2>
+          <span class="badge badge-rose">RBI Statutory Requirement</span>
+        </div>
+        <div class="form-grid" style="background-color: rgba(255, 255, 255, 0.01); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px;">
+          <div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">Total Pledges Auctioned</div>
+            <div style="font-size: 1.8rem; font-weight: 800; color: var(--color-gold-text);" id="reg-total-accounts">0</div>
+          </div>
+          <div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">Aggregate Dues Outstanding</div>
+            <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-rose);" id="reg-total-dues">₹0</div>
+          </div>
+          <div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">Total Value Realized (Fetched)</div>
+            <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-emerald);" id="reg-total-realized">₹0</div>
+          </div>
+          <div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">Related Party / Sister Concern Bids</div>
+            <div style="font-size: 1.8rem; font-weight: 800; color: var(--text-muted);" id="reg-related-participation">NO</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Table: All active simulator loans overview -->
+      <div class="card-panel">
+        <div class="panel-header">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            Accounts Ledger Simulation Pool
+          </h2>
+        </div>
+        
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Loan No</th>
+                <th>Borrower</th>
+                <th>Principal Outstanding</th>
+                <th>LTV Ratio</th>
+                <th>Overdue Trigger</th>
+                <th>Purity Status</th>
+                <th>System Stage</th>
+              </tr>
+            </thead>
+            <tbody id="dashboard-accounts-table-body">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Policy Config Engine -->
+    <section id="view-policy-config" class="view-section">
+      <div class="card-panel">
+        <div class="panel-header">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            Lender Policy Rules Setup
+          </h2>
+          <span class="badge badge-rose">Maker-Checker Gated</span>
+        </div>
+        
+        <form id="policy-config-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="cfg-overdue-days">Normal Overdue Threshold (Days)</label>
+              <input type="number" id="cfg-overdue-days" min="1" max="730" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="cfg-emi-default">EMI Default Missed Counts</label>
+              <input type="number" id="cfg-emi-default" min="1" max="12" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="cfg-ltv-critical">Critical LTV Ratio (%)</label>
+              <input type="number" id="cfg-ltv-critical" min="50" max="99" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="cfg-notice-period">Mandatory Notice Period (Days)</label>
+              <input type="number" id="cfg-notice-period" min="1" max="90" required>
+            </div>
+
+            <div class="form-group">
+              <label for="cfg-reserve-formula">Reserve Price Base Rate Policy</label>
+              <select id="cfg-reserve-formula" required>
+                <option value="90spot">90% of Spot Market Rate on Auction Date</option>
+                <option value="85avg30">85% of Previous 30-Day Average Purity Rate</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="cfg-min-bidders">Minimum Required Active Bidders</label>
+              <input type="number" id="cfg-min-bidders" min="1" max="10" required>
+            </div>
+
+            <div class="form-group">
+              <label for="cfg-refund-mode">Default Surplus Refund Gateway</label>
+              <select id="cfg-refund-mode" required>
+                <option value="neft">NEFT / RTGS Direct Bank Transfer</option>
+                <option value="cheque">DD / Banker's Cheque Dispatch</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cfg-surplus-interest">Delay Surplus Refund Interest (% p.a.)</label>
+              <input type="number" id="cfg-surplus-interest" min="0" max="24" step="0.5" required>
+            </div>
+          </div>
+          
+          <div style="display: flex; gap: 12px; margin-top: 24px; justify-content: flex-end;">
+            <button type="submit" class="btn btn-primary" id="btn-save-policy">Apply Parameter Update</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION: Auction Eligibility Engine -->
+    <section id="view-eligibility" class="view-section">
+      <div class="card-panel">
+        <div class="panel-header">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+            Auction Candidate Engine
+          </h2>
+          <button class="btn btn-secondary btn-sm" id="btn-refresh-candidates">Re-run Engine Checks</button>
+        </div>
+        
+        <div class="alert-box alert-warning">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <div>
+            <strong>Operational Gate:</strong> Accounts displaying an active exclusion (e.g. Legal Dispute or Account Frozen) are hard-blocked from being queued. Select <strong>Defer</strong> to queue maker requests for debt restructuring/settlement.
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Loan Details</th>
+                <th>Financial Summary</th>
+                <th>Security Value (LTV)</th>
+                <th>Identified Risk Trigger</th>
+                <th>Status / Exclusion checks</th>
+                <th>Action Controls</th>
+              </tr>
+            </thead>
+            <tbody id="eligibility-table-body">
+              <!-- Loaded dynamically in eligibility.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <!-- Deferral Modal/Panel (Rendered as sub-component layout) -->
+      <div class="card-panel" id="deferral-panel" style="display: none;">
+        <div class="panel-header">
+          <h2>Request Borrower Deferral / Hold Status</h2>
+          <button class="btn btn-secondary btn-sm" id="btn-close-deferral">Close</button>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Target Loan Number</label>
+            <input type="text" id="defer-loan-no" readonly>
+          </div>
+          <div class="form-group">
+            <label for="defer-reason">Exclusion / Hold Reason</label>
+            <select id="defer-reason">
+              <option value="Part Payment Promise">Commitment to clear interest in 7 Days</option>
+              <option value="Legal Review Ongoing">Court injunction request registered</option>
+              <option value="Arbitration Request">Grievance cell restructuring request</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="defer-comments">Checker Comments / Review Log</label>
+            <textarea id="defer-comments" rows="3" placeholder="Enter comments for Audit Trail..."></textarea>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px;">
+          <button class="btn btn-primary btn-sm" id="btn-submit-deferral">Submit Deferral Request</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: Borrower Resolution Desk -->
+    <section id="view-borrower-desk" class="view-section">
+      <div class="card-panel">
+        <div class="panel-header">
+          <h2>Borrower Resolution & Release Workbench</h2>
+          <span class="badge badge-emerald">Fair Practice Code</span>
+        </div>
+        
+        <div class="alert-box alert-info">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <div>
+            <strong>Right to Redeem:</strong> Borrowers maintain the legal right to repay outstanding liabilities and redeem their pledged collateral at any point prior to the auction transaction.
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom: 20px;">
+          <div class="form-group">
+            <label for="borrower-loan-selector">Select Borrower Loan Account</label>
+            <select id="borrower-loan-selector">
+              <!-- Loaded dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <div class="split-panel" id="borrower-details-panel" style="display: none;">
+          <!-- Left: Account Details -->
+          <div style="background-color: rgba(255,255,255,0.01); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px;">
+            <h3 style="color: var(--color-gold-text); margin-bottom: 12px;" id="borrower-acc-no">GL-2026-001</h3>
+            <table style="width:100%; font-size:0.85rem;" class="sub-table">
+              <tr>
+                <td style="padding: 6px 0; color:var(--text-secondary);">Borrower Name:</td>
+                <td style="text-align:right; font-weight:600;" id="borrower-name-lbl">-</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 0; color:var(--text-secondary);">Principal Dues:</td>
+                <td style="text-align:right; font-weight:600;" id="borrower-principal-lbl">₹0</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 0; color:var(--text-secondary);">Accrued Interest:</td>
+                <td style="text-align:right; font-weight:600;" id="borrower-interest-lbl">₹0</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 0; color:var(--text-secondary);">Auction Charges:</td>
+                <td style="text-align:right; font-weight:600;" id="borrower-charges-lbl">₹0</td>
+              </tr>
+              <tr style="border-top: 1px solid var(--border-color);">
+                <td style="padding: 6px 0; font-weight:700;">Total Amount Payable:</td>
+                <td style="text-align:right; font-weight:700; color:var(--accent-rose);" id="borrower-total-lbl">₹0</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 0; color:var(--text-secondary);">Current LTV:</td>
+                <td style="text-align:right; font-weight:700;" id="borrower-ltv-lbl">0%</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 0; color:var(--text-secondary);">Custody Location:</td>
+                <td style="text-align:right; font-weight:600;" id="borrower-custody-lbl">-</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Right: Resolution Actions -->
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <h3 style="font-size:0.95rem; border-bottom:1px solid var(--border-color); padding-bottom:8px;">Execute Remedial Resolution</h3>
+            
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+              <button class="btn btn-success btn-sm" id="btn-resolve-redeem">Full Repayment & Gold Release</button>
+              <button class="btn btn-primary btn-sm" id="btn-resolve-topup">Pay LTV Shortfall (Top-Up)</button>
+            </div>
+            
+            <div style="border-top:1px dashed var(--border-color); padding-top:16px; display:flex; flex-direction:column; gap:12px;">
+              <div class="form-group">
+                <label for="borrower-dispute-text">File Restructuring / Dispute Grievance</label>
+                <textarea id="borrower-dispute-text" rows="2" placeholder="Describe grievance or request details..."></textarea>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btn-resolve-dispute">Submit Dispute/Hold Request</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: Custody & Auctioneers Master -->
+    <section id="view-custody-auctioneers" class="view-section">
+      <!-- Top: Auctioneer Master -->
+      <div class="card-panel">
+        <div class="panel-header">
+          <h2>Empanelled Auctioneers Directory</h2>
+          <span class="badge badge-gold">Board Approved</span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Auctioneer ID</th>
+                <th>Name / Representative</th>
+                <th>Board Ref & Approval Date</th>
+                <th>Validity Status</th>
+                <th>Commission Rate</th>
+                <th>Coverage Region</th>
+                <th>Debarment Status</th>
+              </tr>
+            </thead>
+            <tbody id="auctioneer-master-body">
+              <!-- Loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bottom: Custody Packet Movements -->
+      <div class="card-panel">
+        <div class="panel-header">
+          <h2>Gold Vault Custody & Packet Movement Tracking</h2>
+          <span class="badge badge-blue">Transit Secure Gated</span>
+        </div>
+        
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Packet ID</th>
+                <th>Pledge Loan No</th>
+                <th>Gold Weight (Net/Gross)</th>
+                <th>Current Custody Vault</th>
+                <th>Logistical Movement Status</th>
+                <th>Handover Action</th>
+              </tr>
+            </thead>
+            <tbody id="custody-tracker-body">
+              <!-- Loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Borrower Notices -->
+    <section id="view-notices" class="view-section">
+      <div class="split-panel">
+        
+        <!-- Left: Notices List -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h2>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              Notice Dispatch & Delivery Tracking
+            </h2>
+          </div>
+          
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Loan No</th>
+                  <th>Recipient</th>
+                  <th>Method</th>
+                  <th>Deemed Delivery Date</th>
+                  <th>AD Card Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="notices-table-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Real-time Notice Template Generator -->
+        <div class="card-panel" id="notice-preview-card">
+          <div class="panel-header">
+            <h2>Borrower Notice Mailroom</h2>
+            <button class="btn btn-primary btn-sm" id="btn-print-notice">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+              Dispatch Mail
+            </button>
+          </div>
+          
+          <div style="background-color: var(--bg-main); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; font-family: monospace; font-size: 0.8rem; line-height: 1.4; color: var(--text-secondary); max-height: 420px; overflow-y: auto;">
+            <div id="notice-document-view">
+              <em>Select a notice to view template output</em>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- SECTION: Valuation & Lots -->
+    <section id="view-valuation" class="view-section">
+      <div class="card-panel">
+        <div class="panel-header">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Valuation & Reserve Price Calculator
+          </h2>
+          <span class="badge badge-blue">Re-appraisal Stage</span>
+        </div>
+        
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Pledge Details</th>
+                <th>Weights (Gross / Net)</th>
+                <th>Declared Purity</th>
+                <th>Re-verified Purity</th>
+                <th>Reserve Base / Purity Factor</th>
+                <th>Lot Reserve Price</th>
+                <th>Approval</th>
+              </tr>
+            </thead>
+            <tbody id="valuation-table-body">
+              <!-- Loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: Event Setup & Ads -->
+    <section id="view-event-ads" class="view-section">
+      <div class="split-panel">
+        <!-- Left: Create Event Form -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h2>Schedule New Auction Event</h2>
+            <span class="badge badge-blue">Scheduling Desk</span>
+          </div>
+          
+          <form id="event-setup-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="evt-name">Event Name / Code</label>
+                <input type="text" id="evt-name" placeholder="e.g. South Bangalore July Auction" required>
+              </div>
+              <div class="form-group">
+                <label for="evt-date">Proposed Auction Date</label>
+                <input type="date" id="evt-date" required>
+              </div>
+              <div class="form-group">
+                <label for="evt-venue">Auction Venue / Location</label>
+                <select id="evt-venue" required>
+                  <option value="Bangalore Main Branch">Bangalore Main Branch (Taluk Town)</option>
+                  <option value="Central District Auction Centre">Central District Auction Centre (District Pool)</option>
+                  <option value="Online Portal">E-Auction Cloud Platform</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="evt-auctioneer">Assign Board-Approved Auctioneer</label>
+                <select id="evt-auctioneer" required>
+                  <!-- Loaded dynamically -->
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-top: 16px;">
+              <label style="margin-bottom:8px; display:block;">Select Valued Lots to Include</label>
+              <div class="table-container" style="max-height:180px; overflow-y:auto;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Select</th>
+                      <th>Lot/Loan No</th>
+                      <th>Reserve Price</th>
+                      <th>Custody Location</th>
+                    </tr>
+                  </thead>
+                  <tbody id="event-lot-selection-body">
+                    <!-- Loaded dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; margin-top: 16px;">
+              <button type="submit" class="btn btn-primary">Publish Event & Generate Listing</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Newspaper Advertisement and Compliance Gate -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h2>Newspaper Advertisements & Compliance Check</h2>
+            <span class="badge badge-rose">Gated Approval</span>
+          </div>
+
+          <div class="form-group">
+            <label for="compliance-event-select">Select Created Event</label>
+            <select id="compliance-event-select">
+              <option value="">-- Choose Event --</option>
+            </select>
+          </div>
+
+          <div id="event-compliance-details" style="display:none; margin-top:16px; display:flex; flex-direction:column; gap:16px;">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="ad-vernacular-file">Vernacular Newspaper Ad Proof (PDF/JPG)</label>
+                <input type="file" id="ad-vernacular-file" accept="image/*,application/pdf">
+              </div>
+              <div class="form-group">
+                <label for="ad-national-file">National Daily English Ad Proof (PDF/JPG)</label>
+                <input type="file" id="ad-national-file" accept="image/*,application/pdf">
+              </div>
+              <div class="form-group">
+                <label for="ad-pub-date">Advertisement Publication Date</label>
+                <input type="date" id="ad-pub-date">
+              </div>
+            </div>
+
+            <div style="background-color:rgba(255,255,255,0.01); border: 1px solid var(--border-color); border-radius:8px; padding:16px;">
+              <h4 style="font-size:0.85rem; color:var(--color-gold-text); margin-bottom:8px; text-transform:uppercase;">Compliance Checklist</h4>
+              <ul style="list-style:none; font-size:0.8rem; display:flex; flex-direction:column; gap:6px;">
+                <li id="chk-ad-vernacular">❌ One Vernacular Newspaper Proof Uploaded</li>
+                <li id="chk-ad-national">❌ One National Daily English Proof Uploaded</li>
+                <li id="chk-ad-date">❌ Publication Date is at least 3 Days prior to Auction</li>
+                <li id="chk-ad-custody">❌ All Pledges moved to Auction Centre Vault</li>
+                <li id="chk-ad-notice">❌ Notices Delivered & 180-Day Rule Validated</li>
+              </ul>
+            </div>
+
+            <button class="btn btn-success btn-sm" id="btn-save-event-compliance">Approve Event Compliance & Unlock Bidding</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Event List Overview Table -->
+      <div class="card-panel" style="margin-top:20px;">
+        <div class="panel-header">
+          <h2>Active Scheduled Events</h2>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Event Name</th>
+                <th>Venue</th>
+                <th>Date</th>
+                <th>Assigned Auctioneer</th>
+                <th>Total Lots Included</th>
+                <th>Compliance Status</th>
+              </tr>
+            </thead>
+            <tbody id="event-overview-table-body">
+              <!-- Loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Bidder Registry -->
+    <section id="view-bidders" class="view-section">
+      <div class="split-panel">
+        
+        <!-- Left: Bidder Onboarding Form -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h2>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
+              Bidder KYC & EMD Onboarding
+            </h2>
+          </div>
+          
+          <form id="bidder-onboard-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="bidder-name">Full Name (KYC Match)</label>
+                <input type="text" id="bidder-name" placeholder="John Doe" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="bidder-pan">PAN Card Number</label>
+                <input type="text" id="bidder-pan" placeholder="ABCDE1234F" pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="bidder-kyc-type">KYC ID Type</label>
+                <select id="bidder-kyc-type" required>
+                  <option value="Aadhaar">Aadhaar Card</option>
+                  <option value="Passport">Passport Number</option>
+                  <option value="Voter ID">Voter Identification Card</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="bidder-kyc-no">KYC Document Number</label>
+                <input type="text" id="bidder-kyc-no" placeholder="Enter ID number..." required>
+              </div>
+
+              <div class="form-group">
+                <label for="bidder-emd-amount">EMD Deposit Paid (₹)</label>
+                <input type="number" id="bidder-emd-amount" min="1000" placeholder="e.g. 50000" required>
+              </div>
+
+              <div class="form-group">
+                <label for="bidder-pay-mode">EMD Payment Mode</label>
+                <select id="bidder-pay-mode" required>
+                  <option value="IMPS">NEFT / IMPS Netbanking</option>
+                  <option value="UPI">UPI Digital Wallet</option>
+                  <option value="Demand Draft">Demand Draft (Bank Lock)</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="alert-box alert-warning" style="margin-top: 16px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <div>
+                <strong>Restricted Bidder Crosscheck:</strong> Registered system employees, empannelled service providers, and relatives are legally prohibited from bid submissions.
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; margin-top: 16px;">
+              <button type="submit" class="btn btn-primary">Onboard Bidder & Generate Token</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Registered Bidder Registry -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h2>Authorized Bidders</h2>
+            <span class="badge badge-emerald" id="bidder-reg-count">0 Bidders</span>
+          </div>
+          
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Name</th>
+                  <th>KYC Status</th>
+                  <th>EMD Deposited</th>
+                </tr>
+              </thead>
+              <tbody id="registered-bidders-table">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+      </div>
+
+      <!-- NEW: Bidder Inspection Registry (Federal Bank compliance) -->
+      <div class="card-panel" style="margin-top: 20px;">
+        <div class="panel-header">
+          <h2>Bidder Pre-Auction Inspection Acknowledgement</h2>
+          <span class="badge badge-gold">"As-Is-Where-Is" Declaration</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="inspect-lot-select">Auction Lot Selected</label>
+            <select id="inspect-lot-select">
+              <!-- Loaded dynamically -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inspect-bidder-select">Registered Bidder</label>
+            <select id="inspect-bidder-select">
+              <!-- Loaded dynamically -->
+            </select>
+          </div>
+        </div>
+        <div class="alert-box alert-info" style="margin-top: 16px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <div>
+            <strong>Disclaimer:</strong> By checking this box, the bidder certifies that they have physically inspected the quality, weight, and purity of the lot gold packet. No post-delivery quality claims or weight disputes will be entertained by the company.
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+          <button class="btn btn-primary btn-sm" id="btn-save-inspection">Log Bidder Inspection Acknowledgement</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Bidding Room -->
+    <section id="view-bidding-room" class="view-section">
+      <div class="card-panel">
+        <div class="panel-header">
+          <h2>Active Bidding Execution Panel</h2>
+          <div style="display: flex; gap: 8px;">
+            <select id="bidding-lot-selector">
+              <!-- Lots options rendered dynamically -->
+            </select>
+            <select id="bidding-mode-selector">
+              <option value="Open">Physical Open Auction</option>
+              <option value="Sealed">Sealed-Bid Mode</option>
+              <option value="Online">Online / E-Auction</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Stepper tracking current lot progression -->
+        <div class="workflow-stepper">
+          <div class="step-indicator completed" id="step-noticed">
+            <div class="step-bubble">1</div>
+            <div class="step-label">Noticed</div>
+          </div>
+          <div class="step-indicator completed" id="step-valued">
+            <div class="step-bubble">2</div>
+            <div class="step-label">Reserve Set</div>
+          </div>
+          <div class="step-indicator active" id="step-bidding">
+            <div class="step-bubble">3</div>
+            <div class="step-label">Bidding Room</div>
+          </div>
+          <div class="step-indicator" id="step-awarded">
+            <div class="step-bubble">4</div>
+            <div class="step-label">H1 Declared</div>
+          </div>
+          <div class="step-indicator" id="step-settled">
+            <div class="step-bubble">5</div>
+            <div class="step-label">Settled</div>
+          </div>
+        </div>
+
+        <!-- Lot Stats Summary banner -->
+        <div class="form-grid" style="background-color: rgba(255, 255, 255, 0.02); padding: 16px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 8px;">
+          <div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);">Asset Description</div>
+            <div style="font-weight: 700; color: #fff;" id="bid-room-desc">Select a lot...</div>
+          </div>
+          <div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);">Borrower Total Dues</div>
+            <div style="font-weight: 700; color: var(--accent-rose);" id="bid-room-dues">₹0</div>
+          </div>
+          <div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);">Reserve / Floor Price</div>
+            <div style="font-weight: 700; color: var(--color-gold-text);" id="bid-room-reserve">₹0</div>
+          </div>
+          <div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);">Auctioneer Assigned</div>
+            <div style="font-weight: 700; color: var(--accent-blue);" id="bid-room-auctioneer">Pending</div>
+          </div>
+        </div>
+
+        <div class="bidding-room-grid">
+          
+          <!-- Left: Bid submission dashboard -->
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+              <h3 style="font-size: 0.95rem; font-weight: 600; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; color: var(--text-primary);">Submit Bid Entry</h3>
+              
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="bid-selector-bidder">Onboarded Bidder</label>
+                  <select id="bid-selector-bidder">
+                    <!-- Loaded dynamically -->
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="bid-amount-input">Bid Value (INR)</label>
+                  <input type="number" id="bid-amount-input" placeholder="Min. is Floor Price" min="1">
+                </div>
+              </div>
+              
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+                <button class="btn btn-secondary btn-sm" id="btn-trigger-competitors">Auto-Simulate Competitor Bids</button>
+                <button class="btn btn-primary btn-sm" id="btn-submit-bid">Record Official Bid</button>
+              </div>
+            </div>
+
+            <!-- Sealed bid controls -->
+            <div id="sealed-bid-reveal-panel" style="display: none; background-color: var(--bg-card); border: 1px dashed var(--accent-amber); border-radius: 8px; padding: 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <h4 style="color: var(--accent-amber); font-size: 0.85rem; text-transform: uppercase;">Sealed Bid Lockbox</h4>
+                  <p style="font-size: 0.75rem; color: var(--text-secondary);">All bids are encrypted until official cut-off time.</p>
+                </div>
+                <button class="btn btn-primary btn-sm" id="btn-reveal-sealed-bids">Open Sealed Covers</button>
+              </div>
+            </div>
+
+            <!-- Cartel Suspicion / Failed Auction controls -->
+            <div style="background-color: var(--bg-card); border:1px dashed var(--border-color); border-radius:8px; padding:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <h4 style="font-size:0.8rem; color:var(--accent-rose); text-transform:uppercase;">Auctioneer Intervention</h4>
+                  <span style="font-size:0.75rem; color:var(--text-secondary);">Suspect cartels or ganging collusions?</span>
+                </div>
+                <button class="btn btn-danger btn-sm" id="btn-trigger-cartel-fail">Adjourn (Ganging Suspicion)</button>
+              </div>
+            </div>
+            
+            <!-- Result banner -->
+            <div id="bidding-results-panel" style="display: none; background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 20px;">
+              <h3 style="color: var(--accent-emerald); font-size: 1.1rem; font-weight: 600; margin-bottom: 8px;">Lot Allocation Decided</h3>
+              <div class="form-grid" style="font-size: 0.85rem;">
+                <div>
+                  <span style="color: var(--text-secondary);">H1 Winner:</span> <strong id="res-h1-name">-</strong>
+                </div>
+                <div>
+                  <span style="color: var(--text-secondary);">Final bid:</span> <strong id="res-h1-bid">₹0</strong>
+                </div>
+                <div>
+                  <span style="color: var(--text-secondary);">Reserve delta:</span> <span id="res-h1-delta" style="color: var(--accent-emerald); font-weight: 700;">+₹0</span>
+                </div>
+              </div>
+              <div style="margin-top: 16px; display: flex; justify-content: flex-end; gap: 8px;">
+                <button class="btn btn-danger btn-sm" id="btn-h1-default">H1 Default / Forfeit EMD</button>
+                <button class="btn btn-success btn-sm" id="btn-confirm-winner">Confirm Allocation</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right: Bids Ledger -->
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--text-secondary);">Live Bids Log</div>
+            <div class="bids-ledger" id="bids-ledger-box">
+              <div style="color: var(--text-muted); font-size: 0.8rem; text-align: center; margin-top: 80px;">No bids submitted yet for this lot</div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: Approval Desk -->
+    <section id="view-approvals" class="view-section">
+      <div class="card-panel">
+        <div class="panel-header">
+          <h2>Pending Workflow Approval Tasks</h2>
+          <span class="badge badge-rose">Central Checker Gated</span>
+        </div>
+        
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Task ID</th>
+                <th>Request Type</th>
+                <th>Target Reference</th>
+                <th>Proposed Details</th>
+                <th>Requested By</th>
+                <th>Checker Action</th>
+              </tr>
+            </thead>
+            <tbody id="approvals-table-body">
+              <!-- Loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: Settlement & Surplus -->
+    <section id="view-settlement" class="view-section">
+      <div class="card-panel">
+        <div class="panel-header">
+          <h2>Post-Auction Financial Settlement Engine</h2>
+          <span class="badge badge-emerald">Realized Stage</span>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Lot Info</th>
+                <th>Bid Value Received</th>
+                <th>Calculated Charges</th>
+                <th>Total Dues Adjusted</th>
+                <th>Balance Outcome</th>
+                <th>Settlement Status</th>
+                <th>Execute Action</th>
+              </tr>
+            </thead>
+            <tbody id="settlement-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Settlement Detail Modal Panel -->
+      <div class="card-panel" id="settlement-breakdown-panel" style="display: none;">
+        <div class="panel-header">
+          <h2>Settlement Breakdown & Double-Entry Accounting Book</h2>
+          <button class="btn btn-secondary btn-sm" id="btn-close-settlement-breakdown">Close</button>
+        </div>
+        
+        <div class="split-panel">
+          <div>
+            <h3 style="font-size: 0.95rem; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; color: var(--text-secondary); margin-bottom: 12px;">Dues Ledger Summary</h3>
+            <table style="width: 100%; font-size: 0.85rem;">
+              <tr>
+                <td style="padding: 8px 0; border: none; color: var(--text-secondary);">Outstanding Principal</td>
+                <td style="padding: 8px 0; border: none; text-align: right; font-weight: 600;" id="break-principal">₹0</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; border: none; color: var(--text-secondary);">Accrued Interest</td>
+                <td style="padding: 8px 0; border: none; text-align: right; font-weight: 600;" id="break-interest">₹0</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; border: none; color: var(--text-secondary);">Auction Charges (Postage, Insur., Brokerage)</td>
+                <td style="padding: 8px 0; border: none; text-align: right; font-weight: 600;" id="break-charges">₹0</td>
+              </tr>
+              <!-- 7% delay penalty interest calculation display -->
+              <tr id="break-delay-interest-row" style="display:none; border-top:1px dashed var(--border-color);">
+                <td style="padding: 8px 0; border: none; color: var(--accent-rose);">Delay Surplus Payout Penalty (7% p.a. interest)</td>
+                <td style="padding: 8px 0; border: none; text-align: right; font-weight: 600; color: var(--accent-rose);" id="break-delay-interest">₹0</td>
+              </tr>
+              <tr style="border-top: 1px solid var(--border-color);">
+                <td style="padding: 8px 0; border: none; font-weight: 700;">Total Borrower Liabilities</td>
+                <td style="padding: 8px 0; border: none; text-align: right; font-weight: 700; color: var(--accent-rose);" id="break-liabilities">₹0</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px 0; border: none; color: var(--text-secondary);">Winning Bid Realized (Auction Proceeds)</td>
+                <td style="padding: 8px 0; border: none; text-align: right; font-weight: 600; color: var(--accent-emerald);" id="break-proceeds">₹0</td>
+              </tr>
+              <tr style="border-top: 2px solid var(--color-gold);">
+                <td style="padding: 8px 0; border: none; font-weight: 800; color: var(--color-gold-text);">Net Balance Outcome</td>
+                <td style="padding: 8px 0; border: none; text-align: right; font-weight: 800;" id="break-outcome">₹0</td>
+              </tr>
+            </table>
+          </div>
+          
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <h3 style="font-size: 0.95rem; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; color: var(--text-secondary);">Settlement Payout / Set-off Rules</h3>
+            
+            <div class="form-group">
+              <label for="settlement-action-select">Target Action</label>
+              <select id="settlement-action-select">
+                <!-- Configured dynamically based on surplus/shortfall -->
+              </select>
+            </div>
+            
+            <div id="setoff-account-group" class="form-group" style="display: none;">
+              <label for="setoff-loan-no">Cross-Account Set-off Target Loan</label>
+              <select id="setoff-loan-no">
+                <!-- Dynamically list other loans of same customer -->
+              </select>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
+              <button class="btn btn-success btn-sm" id="btn-execute-settlement-post">Post Ledger Adjustment</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW: Double-Entry Visual Bookkeeping ledger -->
+        <div style="margin-top: 24px; border-top: 1px solid var(--border-color); padding-top: 20px;">
+          <h3 style="font-size: 0.95rem; margin-bottom:12px; color:var(--text-primary); text-transform:uppercase;">Double-Entry Ledger Book Booking</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Account Code & Title</th>
+                  <th>Debit (₹)</th>
+                  <th>Credit (₹)</th>
+                  <th>Event Classification</th>
+                </tr>
+              </thead>
+              <tbody id="settlement-ledger-rows">
+                <!-- Rendered dynamically on lot review -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ES Modules Integration -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

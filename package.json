@@ -1,0 +1,10 @@
+{
+  "name": "gold-loan-auction-management-software",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Functional prototype and testing suite of Gold Loan Auction Management Software",
+  "main": "app.js",
+  "scripts": {
+    "test": "node test_suite.js"
+  }
+}
